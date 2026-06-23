@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión Para Restaurante</title>
+    <link rel="stylessheet" href="./css/style/index.css">
+    <script src="./js/app/index.js"></script>
+</head>
+<body>
+
+    <header class="main-header">
+        <h1>Gourmet</h1>
+
+        <p>Gestion del Menu y Reservas del Restaurante</p>
+
+    </header>
+
+    <main class="main-container">
+        <section class="main-section">
+            <h2 class="section-title">Nuestro Menu</h2>
+        
+            <div class="filter-wrapper">
+                <div class="filter-container">
+                    <button class="btn-filter active" id="btn-Todos" onclick="filtrarCategoria('Todos')">Todos</button>
+                    <button class="btn-filter" id="btn-Entrada" onclick="filtrarCategoria('Entrada')">Entrada</button>
+                    <button class="btn-filter" id="btn-Plato-Fuerte" onclick="filtrarCategoria('Plato Fuerte')">Plato Fuerte</button>
+                    <button class="btn-filter" id="btn-Postre" onclick="filtrarCategoria('Postre')">Postre</button>
+                </div>
+                
+            </div>
+
+            <div id="contenedor-menu" class="grid-menu"></div>
+        </main>
+
+      <hr class="section-divider">
+        
+      <section class="booking-section">
+          <div class="form-container">
+            <h3>Realizar Reserva</h3>
+            <form id="booking-form">
+                <div class="form-group">
+                    <label for="nombre">Nombre Completo:</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Ejemplo: Juan Pérez" required>
+                    <span id="nombre-error" class="error-campo"></span>
+                </div>
+             
+                <div class="form-group">
+                    <label for="email">Correo Electrónico:</label>
+                    <input type="email" id="email" name="email" placeholder="ejemplo@correo.com">
+                    <span id="email-error" class="error-campo"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="hora">Hora de la Reserva:</label>
+                    <select id="hora" name="hora" required>
+                        <option value="">Seleccione una hora</option>
+                        <option value="12:00">12:00 PM</option>
+                        <option value="13:00">1:00 PM</option>
+                        <option value="14:00">2:00 PM</option>
+                        <option value="19:00">7:00 PM</option>
+                        <option value="20:00">8:00 PM</option>
+                        <option value="21:00">9:00 PM</option>
+                    </select>
+                    <span id="hora-error" class="error-campo"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="personas">Número de Personas:</label>
+                    <input type="number" id="personas" name="personas" min="1" max="20" placeholder="1-20">
+                    <span id="personas-error" class="error-campo"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="comentarios">Comentarios (opcional):</label>
+                    <textarea id="comentarios" name="comentarios" placeholder="Ejemplo: Cumpleaños, aniversario, etc."></textarea>
+                </div>
+
+                <button type="submit" id="btn-submit" disabled>Confirmar Reserva</button>
+            </form>
+          </div>
+
+          <div class="table-container">
+            <h3>Reservas Realizadas</h3>
+            <table class="tabla-reservas">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+
+                        <th>Email</th>
+
+                        <th>Fecha</th>
+
+                        <th>Número de Personas</th>
+                        
+                        <th>Hora</th>
+                    </tr>
+                </thead>
+                <tbody id="Lista-reservas">
+                    <!-- Las reservas se agregarán aquí dinámicamente -->
+                </tbody>
+            </table>
+            </div>
+
+            </div class="resumen-reservas" id="resumen-reservas">
+        </div>
+      </section>
+    </main>
+
+</body>
+</html>

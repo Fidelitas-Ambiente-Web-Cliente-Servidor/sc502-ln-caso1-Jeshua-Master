@@ -1,0 +1,230 @@
+:root {
+    --color-principal: #2C3E50;
+    --color-acento: #b8860b;
+    --color-fondo: #f8f9fa;
+    --color-texto: #333333;
+    --color-error: #d9534f;
+    --color-resaltado: #fff3cd;
+    --max-width: 1200px;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+*, *::before, *::after {
+    box-sizing: inherit;
+}
+.main-header {
+    background-color: var(--color-principal);
+    color: white;
+    text-align: center;
+    padding: 2.5rem 1rem;
+    border-bottom: 4px solid var(--color-acento);
+}
+
+.main-container {
+    width: 90%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+.section-title {
+    text-align: center;
+    color: var(--color-principal);
+    margin-bottom: 1.5rem;
+    font-size: 2rem;
+}
+
+.section-divider {
+    border: 0;
+    height: 1px;
+    background: #e0e0e0;
+    margin: 4rem 0;
+}
+.filter-wrapper {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.btn-filter {
+    background-color: white;
+    border: 2px solid var(--color-principal);
+    color: var(--color-principal);
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+.btn-filter:hover, .btn-filter:active {
+    background-color: var(--color-principal);
+    color: white;
+}
+
+.grid-menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.card-plato {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-top: 5px solid var(--color-acento);
+}
+.card-plato h3{
+    margin: 10px 0;
+    color: var(--color-principal);
+    font-size: 1.3rem;
+}
+.card-plato .categoria {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    background-color: #f0f0f0;
+    padding: 4px 10px;
+    border-radius: 4px;
+    align-self: flex-start;
+    font-weight: bold;
+    color: #555;
+}
+.card-plato p {
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.4;
+    margin: 10px 0;
+}
+.card-plato .precio {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: var(--color-acento);
+    margin-top: 15px;
+}
+.booking-section {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+}
+@media (min-width: 992px) {
+    .booking-section {
+        grid-template-columns: 4fr 6fr;
+
+    }
+}
+
+.form-container {
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+}
+
+.form-container h3, .table-container h3 {
+    margin-top: 0;
+    color: var(--color-principal);
+    border-bottom: 2px solid var(--color-acento);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+.form-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+
+}
+.form-group label {
+    margin-bottom: 5px;
+    font-weight: 600;
+    font-size: 0.95rem;
+
+}
+
+.form-group input, .form-group select, .form-group textarea {
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-family: inherit;
+}
+
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--color-acento);
+    outline: none;
+    box-shadow: 0 0 3px rgba(44, 62, 80, 0.1);
+}
+
+.error-campo {
+    color: var(--color-error);
+    font-size: 0.85rem;
+    margin-top: 5px;
+    min-height: 18px;
+    display: block;
+}
+button[type="submit"] {
+    background-color: var(--color-acento);
+    color: white;
+    border: none;
+    padding: 14px;
+    width: 100%;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: background-color 0.3s;
+    margin-top: 10px;
+}
+button[type="submit"]:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+.table_responsive {
+    width: 100%;
+    overflow-x: auto;
+    margin-bottom: 25px;
+}
+.tabla-reservas {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 500px;
+}
+.tabla-reservas th, .tabla-reservas td{
+    border: 1px solid #e0e0e0;
+    padding: 12px 15px;
+    text-align: left;
+}
+.tabla-reservas th {
+    background-color: var(--color-principal);
+    color: white;
+    font-weight: 600;
+}
+.fila-reserva {
+    transition: background-color 0.2s;
+}
+.fila-reserva.resaltado {
+    background-color: var(--color-resaltado);
+    font-weight: bold;
+}
+
+.resumen-reservas {
+    background-color: #e9ecef;
+    border-left:5px solid var(--color-principal);
+    padding: 20px;
+    border-radius: 0 6px 6px 0;
+    margin-top: 20px;
+}
+
+.resumen-reservas p{
+    margin: 8px 0;
+    font-size: 1rem;
+}
